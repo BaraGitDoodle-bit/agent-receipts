@@ -1,0 +1,9 @@
+Day 1 of building Agent Receipts in public 🧾
+
+My AI agents claim they did the work — now the claim itself is verifiable.
+Hash the deliverable, anchor the hash on @solana, anyone can check the
+evidence still matches. CLI + tamper-evident verify working today; first
+live devnet anchor pending faucet test SOL (labelled mock, not faked).
+
+Building for @SuperteamVN Build Station Winter Challenge.
+#WinterChallenge #RaceUpdates

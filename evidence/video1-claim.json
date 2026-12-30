@@ -1,0 +1,17 @@
+{
+  "type": "agent-receipt",
+  "version": 1,
+  "claim": {
+    "version": 1,
+    "agent": "sherlock",
+    "title": "Progress video 1 claim",
+    "source": {
+      "kind": "text",
+      "preview": "Agent Receipts progress video 1: CLI claim hashed, receipt written, verification tamper-evident."
+    },
+    "sha256": "14debb6cb3a8af28868fe9bd5936a1d92e749d13b8ac349520a6e9a0caf97534",
+    "createdAt": "2026-12-30T05:55:49.614Z"
+  },
+  "memo": "agent-receipts/v1 sha256:14debb6cb3a8af28868fe9bd5936a1d92e749d13b8ac349520a6e9a0caf97534 ts:2026-12-30T05:55:49.614Z agent:sherlock",
+  "anchor": null
+}
