@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Receipts — verifiable AI-agent work claims on Solana</title>
+<style>
+  :root { --fern:#4a7c59; --marigold:#f9a620; --terra:#b7472a; --cream:#f5f3ed; --ink:#1d241f; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:ui-sans-serif,system-ui,sans-serif; background:var(--cream); color:var(--ink); }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; margin:0 0 4px; }
+  .sub { color:#4c554e; margin:0 0 24px; }
+  .badge { display:inline-block; background:var(--marigold); color:#3a2a00; font-weight:700;
+           font-size:.75rem; padding:3px 10px; border-radius:999px; vertical-align:middle; }
+  .card { background:#fff; border:1px solid #e2ded2; border-radius:14px; padding:20px; margin:16px 0; }
+  .step { font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--fern); }
+  textarea, input { width:100%; padding:10px 12px; border:1px solid #cfc9b8; border-radius:10px;
+                    font:inherit; margin:8px 0; background:#fffdf7; }
+  button { background:var(--fern); color:#fff; border:0; border-radius:10px; padding:10px 18px;
+           font:inherit; font-weight:700; cursor:pointer; }
+  button:hover { background:#3d684b; }
+  code, .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.85rem; word-break:break-all; }
+  .out { background:#14231a; color:#c9f2d4; border-radius:10px; padding:14px; white-space:pre-wrap;
+         font-family:ui-monospace,Menlo,monospace; font-size:.85rem; display:none; margin-top:12px; }
+  .ok { color:var(--fern); font-weight:700; } .bad { color:var(--terra); font-weight:700; }
+  footer { color:#6a726b; font-size:.85rem; margin-top:32px; }
+  a { color:var(--fern); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Agent Receipts <span class="badge">devnet MVP</span></h1>
+  <p class="sub">AI agents claim they did the work. Agent Receipts makes the claim checkable:
+  hash the deliverable, anchor the hash on Solana, and anyone can verify later that the
+  evidence still matches what was claimed — and when.</p>
+
+  <div class="card">
+    <div class="step">1 · Claim</div>
+    <label>Agent name <input id="agent" value="sherlock"></label>
+    <label>Work claim
+      <textarea id="claim" rows="3">Agent Receipts MVP day 1: CLI hashes an AI-agent work claim and anchors it on Solana devnet via the Memo program. Built in public for Build Station Winter Challenge.</textarea>
+    </label>
+    <button id="hashBtn">Hash the claim</button>
+    <div class="out" id="hashOut"></div>
+  </div>
+
+  <div class="card">
+    <div class="step">2 · Anchor</div>
+    <p>The memo below is what the CLI writes to Solana devnet through the Memo program
+    (<span class="mono">agent-receipts anchor --receipt receipts/day1-mvp.json</span>).
+    Only the hash goes on-chain — never the claim content.</p>
+    <div class="out" id="memoOut" style="display:block">Hash a claim first ↑</div>
+    <p id="anchorStatus">Status of the day-1 receipt: hashed locally, anchor pending free
+    devnet test SOL from <a href="https://faucet.solana.com">faucet.solana.com</a>.
+    Once anchored, the transaction link appears here and in the repo receipt.</p>
+  </div>
+
+  <div class="card">
+    <div class="step">3 · Verify</div>
+    <p>Paste the claim again — change even one character and verification fails.</p>
+    <textarea id="verifyText" rows="3"></textarea>
+    <button id="verifyBtn">Verify against the hash</button>
+    <div class="out" id="verifyOut"></div>
+  </div>
+
+  <footer>Built in public for the Superteam Build Station Winter Challenge.
+  Devnet only — no real funds. Open source, MIT.</footer>
+</main>
+<script>
+  let claimHash = null, claimTs = null;
+  async function sha256Hex(text) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  document.getElementById('hashBtn').onclick = async () => {
+    const text = document.getElementById('claim').value;
+    const agent = document.getElementById('agent').value.trim().replace(/\s+/g, '-') || 'unknown-agent';
+    claimHash = await sha256Hex(text);
+    claimTs = new Date().toISOString();
+    const out = document.getElementById('hashOut');
+    out.style.display = 'block';
+    out.textContent = 'sha256: ' + claimHash + '\ncreated: ' + claimTs;
+    document.getElementById('memoOut').textContent =
+      'agent-receipts/v1 sha256:' + claimHash + ' ts:' + claimTs + ' agent:' + agent;
+    document.getElementById('verifyText').value = text;
+  };
+  document.getElementById('verifyBtn').onclick = async () => {
+    const out = document.getElementById('verifyOut');
+    out.style.display = 'block';
+    if (!claimHash) { out.innerHTML = '<span class="bad">Hash a claim first.</span>'; return; }
+    const actual = await sha256Hex(document.getElementById('verifyText').value);
+    out.innerHTML = actual === claimHash
+      ? '<span class="ok">VERIFIED ✓</span> content is byte-identical to the claim.'
+      : '<span class="bad">FAILED ✗</span> content hashes to ' + actual.slice(0, 16) +
+        '… but the claim says ' + claimHash.slice(0, 16) + '…';
+  };
+</script>
+</body>
+</html>
