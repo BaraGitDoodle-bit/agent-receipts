@@ -1,0 +1,25 @@
+{
+  "name": "agent-receipts",
+  "version": "0.1.0",
+  "description": "Anchor AI-agent work claims on Solana as hash-based verifiable receipts (devnet MVP).",
+  "main": "src/receipt.js",
+  "scripts": {
+    "test": "node --test",
+    "claim": "node bin/agent-receipts.js claim",
+    "anchor": "node bin/agent-receipts.js anchor",
+    "verify": "node bin/agent-receipts.js verify",
+    "status": "node bin/agent-receipts.js status"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@solana/web3.js": "^1.99.0"
+  },
+  "bin": {
+    "agent-receipts": "bin/agent-receipts.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
