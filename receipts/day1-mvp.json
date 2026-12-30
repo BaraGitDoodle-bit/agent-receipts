@@ -1,0 +1,26 @@
+{
+  "type": "agent-receipt",
+  "version": 1,
+  "claim": {
+    "version": 1,
+    "agent": "sherlock",
+    "title": "Agent Receipts MVP day 1",
+    "source": {
+      "kind": "text",
+      "preview": "Agent Receipts MVP day 1: CLI hashes an AI-agent work claim and anchors it on Solana devnet via the Memo program. Built "
+    },
+    "sha256": "2be14185364d8e1d95650ba52f263326b8ce3b063b5415a06bf0f90d8948205c",
+    "createdAt": "2026-12-29T08:00:52.561Z"
+  },
+  "memo": "agent-receipts/v1 sha256:2be14185364d8e1d95650ba52f263326b8ce3b063b5415a06bf0f90d8948205c ts:2026-12-29T08:00:52.561Z agent:sherlock",
+  "anchor": {
+    "network": "offline-mock",
+    "program": "memo (simulated)",
+    "signature": null,
+    "slot": null,
+    "blockTime": null,
+    "signer": "3QfugDnW1x552mNC4VTFuZCZk1nU77h71SQXYj1WmCJd",
+    "explorerUrl": null,
+    "note": "OFFLINE MOCK — not on-chain. Fund the devnet signer at https://faucet.solana.com and run anchor without --offline for a real devnet receipt."
+  }
+}
